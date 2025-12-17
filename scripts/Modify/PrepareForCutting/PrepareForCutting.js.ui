@@ -1,0 +1,54 @@
+/**
+ * Copyright (c) 2023 by Jules. All rights reserved.
+ *
+ * This file is part of the QCAD project.
+ *
+ * QCAD is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * QCAD is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with QCAD.
+ */
+
+function PrepareForCuttingDialog(guiAction) {
+    this.guiAction = guiAction;
+}
+
+PrepareForCuttingDialog.prototype.init = function(dialog) {
+    this.dialog = dialog;
+    var widgets = getWidgets(this.dialog);
+
+    // Load settings
+    widgets["unitsAssumed"].text = RSettings.getStringValue("PrepareForCutting/unitsAssumed", "mm");
+    widgets["gapToleranceMm"].text = RSettings.getDoubleValue("PrepareForCutting/gapToleranceMm", 0.20);
+    widgets["gapHardLimitMm"].text = RSettings.getDoubleValue("PrepareForCutting/gapHardLimitMm", 1.00);
+    widgets["duplicateToleranceMm"].text = RSettings.getDoubleValue("PrepareForCutting/duplicateToleranceMm", 0.01);
+    widgets["snapMergeToleranceMm"].text = RSettings.getDoubleValue("PrepareForCutting/snapMergeToleranceMm", 0.05);
+    widgets["convertSplinesToArcs"].checked = RSettings.getBoolValue("PrepareForCutting/convertSplinesToArcs", true);
+    widgets["explodeBlocks"].checked = RSettings.getBoolValue("PrepareForCutting/explodeBlocks", true);
+    widgets["dryRun"].checked = RSettings.getBoolValue("PrepareForCutting/dryRun", false);
+    widgets["outputLayersMode"].setCurrentText(RSettings.getStringValue("PrepareForCutting/outputLayersMode", "MOVE_TO_REMOVED"));
+};
+
+PrepareForCuttingDialog.prototype.apply = function() {
+    var widgets = getWidgets(this.dialog);
+
+    // Save settings
+    RSettings.setStringValue("PrepareForCutting/unitsAssumed", widgets["unitsAssumed"].text);
+    RSettings.setDoubleValue("PrepareForCutting/gapToleranceMm", widgets["gapToleranceMm"].text);
+    RSettings.setDoubleValue("PrepareForCutting/gapHardLimitMm", widgets["gapHardLimitMm"].text);
+    RSettings.setDoubleValue("PrepareForCutting/duplicateToleranceMm", widgets["duplicateToleranceMm"].text);
+    RSettings.setDoubleValue("PrepareForCutting/snapMergeToleranceMm", widgets["snapMergeToleranceMm"].text);
+    RSettings.setBoolValue("PrepareForCutting/convertSplinesToArcs", widgets["convertSplinesToArcs"].checked);
+    RSettings.setBoolValue("PrepareForCutting/explodeBlocks", widgets["explodeBlocks"].checked);
+    RSettings.setBoolValue("PrepareForCutting/dryRun", widgets["dryRun"].checked);
+    RSettings.setStringValue("PrepareForCutting/outputLayersMode", widgets["outputLayersMode"].currentText);
+};
