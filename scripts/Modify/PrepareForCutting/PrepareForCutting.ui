@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>PrepareForCutting</class>
+ <widget class="QWidget" name="PrepareForCutting">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>400</width>
+    <height>450</height>
+   </rect>
+  </property>
+  <layout class="QFormLayout" name="formLayout">
+   <item row="0" column="0">
+    <widget class="QLabel" name="labelUnitsAssumed">
+     <property name="text">
+      <string>Assumed Units:</string>
+     </property>
+    </widget>
+   </item>
+   <item row="0" column="1">
+    <widget class="QLineEdit" name="unitsAssumed">
+     <property name="text">
+      <string>mm</string>
+     </property>
+    </widget>
+   </item>
+   <item row="1" column="0">
+    <widget class="QLabel" name="labelGapToleranceMm">
+     <property name="text">
+      <string>Gap Tolerance (mm):</string>
+     </property>
+    </widget>
+   </item>
+   <item row="1" column="1">
+    <widget class="RMathLineEdit" name="gapToleranceMm">
+     <property name="text">
+      <string>0.20</string>
+     </property>
+    </widget>
+   </item>
+   <item row="2" column="0">
+    <widget class="QLabel" name="labelGapHardLimitMm">
+     <property name="text">
+      <string>Gap Hard Limit (mm):</string>
+     </property>
+    </widget>
+   </item>
+   <item row="2" column="1">
+    <widget class="RMathLineEdit" name="gapHardLimitMm">
+     <property name="text">
+      <string>1.00</string>
+     </property>
+    </widget>
+   </item>
+   <item row="3" column="0">
+    <widget class="QLabel" name="labelDuplicateToleranceMm">
+     <property name="text">
+      <string>Duplicate Tolerance (mm):</string>
+     </property>
+    </widget>
+   </item>
+   <item row="3" column="1">
+    <widget class="RMathLineEdit" name="duplicateToleranceMm">
+     <property name="text">
+      <string>0.01</string>
+     </property>
+    </widget>
+   </item>
+   <item row="4" column="0">
+    <widget class="QLabel" name="labelSnapMergeToleranceMm">
+     <property name="text">
+      <string>Snap/Merge Tolerance (mm):</string>
+     </property>
+    </widget>
+   </item>
+   <item row="4" column="1">
+    <widget class="RMathLineEdit" name="snapMergeToleranceMm">
+     <property name="text">
+      <string>0.05</string>
+     </property>
+    </widget>
+   </item>
+   <item row="5" column="0">
+    <widget class="QCheckBox" name="convertSplinesToArcs">
+     <property name="text">
+      <string>Convert Splines to Arcs</string>
+     </property>
+     <property name="checked">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+   <item row="6" column="0">
+    <widget class="QCheckBox" name="explodeBlocks">
+     <property name="text">
+      <string>Explode Blocks</string>
+     </property>
+     <property name="checked">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+   <item row="7" column="0">
+    <widget class="QCheckBox" name="dryRun">
+     <property name="text">
+      <string>Dry Run (analyze only)</string>
+     </property>
+    </widget>
+   </item>
+   <item row="8" column="0">
+    <widget class="QLabel" name="labelOutputLayersMode">
+     <property name="text">
+      <string>Output Layers Mode:</string>
+     </property>
+    </widget>
+   </item>
+   <item row="8" column="1">
+    <widget class="QComboBox" name="outputLayersMode">
+     <item>
+      <property name="text">
+       <string>MOVE_TO_REMOVED</string>
+      </property>
+     </item>
+     <item>
+      <property name="text">
+       <string>DELETE</string>
+      </property>
+     </item>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>RMathLineEdit</class>
+   <extends>QLineEdit</extends>
+   <header>RMathLineEdit.h</header>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>
